@@ -1,53 +1,105 @@
 # Frontend Design Studio
 
-Senior design and frontend engineering, packaged as one agent skill.
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Skill](https://img.shields.io/badge/skill-frontend--design--studio-111111)](https://github.com/adilnisar272/frontend-design-studio)
+[![GitHub stars](https://img.shields.io/github/stars/adilnisar272/frontend-design-studio?style=social)](https://github.com/adilnisar272/frontend-design-studio/stargazers)
 
-Copyright (c) 2026 Mohammad Adil Nisar. Open source under the [MIT License](LICENSE).
+An open-source agent skill that makes Cursor, Codex, and Claude work as one senior designer and one senior frontend engineer.
 
-The skill name is `frontend-design-studio`, the same as this repository. Cursor, Codex, and Claude load it when you invoke that name, or when a request is to build, redesign, restyle, polish, review, or audit a website, landing page, dashboard, web app, component library, or portfolio.
+Copyright (c) 2026 [Mohammad Adil Nisar](https://github.com/adilnisar272). Source: [github.com/adilnisar272/frontend-design-studio](https://github.com/adilnisar272/frontend-design-studio).
 
-## What the agent does
+The skill name is `frontend-design-studio`, the same as this repository. Invoke it by that name, or describe the UI work in plain language. It covers websites, landing pages, dashboards, web apps, component libraries, and portfolios, including requests like "make it look better", "fix the UI", "review my frontend", and "make it feel premium".
 
-On a full run it works in order:
-
-1. **Intake.** Identifies the subject, audience, job of the screen, scope, stack, and constraints.
-2. **Design.** Audits the existing interface and writes a plan specific to this product.
-3. **Implement.** Builds that plan in the project's own stack, tokens, and components.
-4. **Audit.** Reviews the result, fixes what it finds, and reports the checks it actually ran.
-
-Stop earlier by naming the mode: design only, implement only, or audit only.
-
-## Package
+## How it works
 
 ```
-frontend-design-studio/
-├── LICENSE
-├── README.md
-├── SKILL.md
-└── references/
-    ├── design.md
-    ├── engineering.md
-    └── audit.md
+┌─────────────────────────────────────────────────────────────────┐
+│  1. YOU ASK                                                     │
+│     "Redesign the billing page" / "Audit the homepage"          │
+└─────────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌─────────────────────────────────────────────────────────────────┐
+│  2. INTAKE                                                      │
+│     Subject, audience, job of the screen, scope, stack          │
+│     Constraints inferred from the code. At most one question.   │
+└─────────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌─────────────────────────────────────────────────────────────────┐
+│  3. DESIGN                          references/design.md        │
+│     Audit the current UI. Write a plan for this product.        │
+│     Palette, type, layout, one memorable element.               │
+└─────────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌─────────────────────────────────────────────────────────────────┐
+│  4. IMPLEMENT                       references/engineering.md   │
+│     Tokens, semantics, accessibility, performance.              │
+│     One section at a time, in the stack already installed.      │
+└─────────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌─────────────────────────────────────────────────────────────────┐
+│  5. AUDIT AND FIX                   references/audit.md         │
+│     file:line findings. Fixes. Re-audit.                        │
+│     Lint, types, tests, and the production build when present.  │
+└─────────────────────────────────────────────────────────────────┘
 ```
 
-| File | Role |
-|---|---|
-| `SKILL.md` | Workflow, modes, and the output contract. This is what the agent loads first. |
-| `references/design.md` | Phase 1. Analysis, art direction, tokens, and the plan template. |
-| `references/engineering.md` | Phase 2. Implementation standards for the codebase in front of the agent. |
-| `references/audit.md` | Phase 3. Checklist, severity, fix loop, and report format. |
+Phase 2 does not start until the design plan is settled. The work is not finished until the audit comes back clean.
 
-`SKILL.md` points at the three guides and opens each one only at its phase. Install the folder whole. The guides are part of the skill.
+## Modes
 
-The installed directory must be named `frontend-design-studio`. That is the `name` in `SKILL.md`. Claude rejects an upload when the folder name and that field differ.
+| Mode | When | What runs |
+|---|---|---|
+| Full run | Build, redesign, "make it premium" | Intake, design, implement, audit |
+| Design only | You want a direction before any code | Stops after the design plan |
+| Implement only | You already supplied a design or tokens | Implement, then audit |
+| Audit only | Review or check named files | Audit those files, and fix when you ask |
 
-## Install
+## What you get back
+
+A finished full run reports, in this order:
+
+1. **Design summary.** Concept, palette, type, and the one memorable element.
+2. **Changes.** Files added or modified, and any dependency with its version.
+3. **Audit result.** Findings fixed, findings deferred and why, and the checks that were actually run.
+4. **Decisions needed.** Only what still needs you.
+
+The design plan follows this shape:
+
+```
+Concept: one sentence for this product
+Subject / audience / primary job
+
+Color: 4–6 named values + semantic roles
+Type: families, roles, scale, weights
+Layout: concept + alignment
+  desktop wireframe          mobile wireframe
+Motion: one orchestrated moment
+Keep list: existing behavior that must survive
+```
+
+## Guides
+
+`SKILL.md` is the workflow. Each guide is read only when that phase starts.
+
+| Guide | Phase | Covers |
+|---|---|---|
+| [`references/design.md`](references/design.md) | Design | Code audit, subject, art direction, type, color, layout, states, motion, content, responsive design, theming, tokens |
+| [`references/engineering.md`](references/engineering.md) | Implement | Tokens, architecture, semantics, WCAG 2.2 AA, CSS, performance, forms, i18n, security, SEO, framework notes, verification |
+| [`references/audit.md`](references/audit.md) | Audit | Severity, checklist, anti-patterns, design drift, fix loop, `file:line` report |
+
+Install the folder whole. A lone `SKILL.md` is not the skill. The installed directory must be named `frontend-design-studio`, because that is the `name` in `SKILL.md`. Claude rejects an upload when the folder name and that field differ.
+
+## Installation
 
 Use your clone path in place of `/path/to/frontend-design-studio`.
 
 ### Every tool, one copy
 
-Cursor and Codex read `~/.agents/skills`. Claude Code reads `~/.claude/skills`. The link below points Claude Code at the same folder.
+Cursor and Codex read `~/.agents/skills`. Claude Code reads `~/.claude/skills`. The link points Claude Code at the same folder.
 
 macOS and Linux:
 
@@ -98,19 +150,25 @@ These clients use skills enabled on the claude.ai account. They do not read `~/.
 
 Cowork loads enabled account skills when a session starts.
 
-## Use
+## Usage
 
-| Client | Invoke | Also loads when |
-|---|---|---|
-| Cursor | `/frontend-design-studio` in Agent chat | The request matches the skill description |
-| Codex CLI and IDE | `$frontend-design-studio`, or `/skills` to confirm it is installed | The request matches the skill description |
-| ChatGPT Codex | `@`, then select the skill | The request matches the skill description |
-| Claude Code | `/frontend-design-studio` | The request matches the skill description |
-| Claude.ai, Desktop, Cowork | Name `frontend-design-studio` in the message | The skill is enabled for the account |
+### Skill mode
 
-Open a new chat after installing so the client refreshes its skill list.
+Supported: Cursor, Codex CLI, Codex IDE, ChatGPT, Claude Code, Claude.ai, Claude Desktop, Cowork.
 
-### Prompts
+The skill activates when the request matches its description. You can also call it directly.
+
+| Client | Invoke |
+|---|---|
+| Cursor | `/frontend-design-studio` in Agent chat |
+| Codex CLI and IDE | `$frontend-design-studio`, or `/skills` to confirm it is installed |
+| ChatGPT Codex | `@`, then select `frontend-design-studio` |
+| Claude Code | `/frontend-design-studio` |
+| Claude.ai, Desktop, Cowork | Name `frontend-design-studio` in the message |
+
+Open a new chat after installing so the client refreshes its skill list. In Codex, use `$frontend-design-studio` where the examples show a slash command. In Claude.ai, send the same request and name the skill.
+
+### Example prompts
 
 Full run:
 
@@ -136,7 +194,27 @@ Audit only:
 /frontend-design-studio Audit only these files: src/components/Nav.tsx and src/app/page.tsx. Fix what you find.
 ```
 
-In Codex, use `$frontend-design-studio` where the examples show a slash command. In Claude.ai, send the same request and name the skill.
+More ways to start:
+
+```text
+Build a landing page for this product. Use the existing stack.
+Make the settings screen feel specific to this product, then audit it.
+Review the dashboard for accessibility, responsive layout, and performance. Fix what you find.
+Restyle the marketing site. Keep the signup flow and the current copy.
+```
+
+## Package
+
+```
+frontend-design-studio/
+├── LICENSE
+├── README.md
+├── SKILL.md
+└── references/
+    ├── design.md
+    ├── engineering.md
+    └── audit.md
+```
 
 ## Update
 
@@ -144,8 +222,15 @@ Replace `~/.agents/skills/frontend-design-studio` with this repository, still un
 
 ## License
 
-This project is open source under the MIT License. Copyright (c) 2026 Mohammad Adil Nisar.
+This project is open source under the [MIT License](LICENSE). Copyright (c) 2026 Mohammad Adil Nisar.
 
-You may use, copy, modify, merge, publish, and distribute this skill, including in commercial work. Keep the copyright notice and the MIT permission notice with every copy. The full text is in [LICENSE](LICENSE).
+You may use, copy, modify, merge, publish, and distribute this skill, including in commercial work. Keep the copyright notice and the MIT permission notice with every copy.
 
-Source: [github.com/adilnisar272/frontend-design-studio](https://github.com/adilnisar272/frontend-design-studio).
+## Compatible agents
+
+| Agent | Where it loads the skill |
+|---|---|
+| Cursor | `~/.agents/skills/` or `.agents/skills/` |
+| Codex | `~/.agents/skills/` or `.agents/skills/` |
+| Claude Code | `~/.claude/skills/` or `.claude/skills/` |
+| Claude.ai, Claude Desktop, Cowork | Skill uploaded and enabled on the claude.ai account |
